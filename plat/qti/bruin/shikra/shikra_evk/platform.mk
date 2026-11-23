@@ -92,6 +92,7 @@ BL31_SOURCES		+=	drivers/delay_timer/generic_delay_timer.c		\
 				$(PLAT_PATH)/common/src/pm_ps_hold.c			\
 				$(PLAT_PATH)/common/src/qti_bl31_setup.c		\
 				$(PLAT_PATH)/common/src/$(ARCH)/qti_ringbuf_console.S	\
+				$(PLAT_PATH)/common/src/qti_smp2p_config.c		\
 				$(PLAT_PATH)/common/src/qti_gic_v3.c			\
 				$(PLAT_PATH)/common/src/qti_gicv3_platform.c		\
 				$(PLAT_PATH)/common/src/qti_interrupt_svc.c		\
@@ -102,11 +103,13 @@ BL31_SOURCES		+=	drivers/delay_timer/generic_delay_timer.c		\
 				$(PLAT_PATH)/common/src/qti_ringbuf_console_helper.c	\
 				$(PLAT_PATH)/common/src/spmi_arb.c			\
 				$(PLAT_PATH)/bruin/common/$(ARCH)/bruin_helpers.S	\
-				$(PLAT_PATH)/bruin/common/bruin_bl31_setup.c		\
+				$(PLAT_PATH)/bruin/shikra/shikra_bl31_setup.c		\
 				$(PLAT_PATH)/bruin/common/bruin_topology.c		\
 				$(PLAT_PATH)/bruin/common/bruin_pm.c
 
+include drivers/qti/ipcc/ipcc.mk
 include drivers/qti/smem/smem.mk
+include drivers/qti/smp2p/smp2p.mk
 include drivers/qti/chipinfo/chipinfo.mk
 include drivers/qti/clock/clock.mk
 include drivers/qti/accesscontrol/access_control.mk
