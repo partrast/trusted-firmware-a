@@ -219,6 +219,8 @@
 /*----------------------------------------------------------------------------*/
 #define QTI_SMEM_BASE				0x86000000
 #define QTI_SMEM_SIZE				0x00200000
+#define QTI_SMEM_WONCE_LO			ULL(0x003D4000)
+#define QTI_SMEM_WONCE_HI			ULL(0x003D4004)
 
 /*----------------------------------------------------------------------------*/
 /* SHARED_IMEM address space for the BL31 ring-buffer pointer                 */
