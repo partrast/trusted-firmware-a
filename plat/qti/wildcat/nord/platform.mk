@@ -17,6 +17,7 @@ QTI_NCC_CPU		:= 1
 # XBL publishes in socinfo SMEM (e.g. IQ10 SKUs with 17 of 18 cores).
 QTI_CPU_TOPOLOGY_FROM_FUSES	:= 1
 $(eval $(call add_define,QTI_CPU_TOPOLOGY_FROM_FUSES))
+$(eval $(call add_define,QTI_NORD_LPM))
 $(eval $(call add_define,QTI_SAIL_COMM))
 
 # Turn On Separate code & data.
@@ -166,6 +167,7 @@ QTI_USE_NCC_QTIMER	:=	1
 $(eval $(call add_define,QTI_USE_NCC_QTIMER))
 include drivers/qti/cpucp/cpucp.mk
 include drivers/qti/hwmutex/hwmutex.mk
+include drivers/qti/pdc/pdc.mk
 
 PLAT_BL_COMMON_SOURCES	+=	${XLAT_TABLES_LIB_SRCS}					\
 				plat/common/aarch64/crash_console_helpers.S    \
@@ -183,6 +185,18 @@ BL31_SOURCES	+=	${FDT_WRAPPERS_SOURCES}					\
 
 TOS_FW_CONFIG_DTS	:=	$(QTI_PLAT_PATH)/nord/fdts/nord_tos_fw_manifest.dts
 FDT_SOURCES		+=	${TOS_FW_CONFIG_DTS}
+endif
+
+# Logical partition (EL3 LSP) used by OP-TEE to
+# reach services in EL3 over FF-A.
+QTI_TEE_LSP	?=	$(if $(filter 1,${SPMC_AT_EL3}),1,0)
+$(eval $(call assert_boolean,QTI_TEE_LSP))
+$(eval $(call add_define,QTI_TEE_LSP))
+ifeq (${QTI_TEE_LSP},1)
+ifneq (${SPMC_AT_EL3},1)
+$(error QTI_TEE_LSP=1 requires SPMC_AT_EL3=1)
+endif
+BL31_SOURCES	+=	${PLAT_QTI_ROOT}/common/src/qti_el3_spmc_tee_lsp.c
 endif
 
 #### GIC related configuration ####
@@ -217,7 +231,9 @@ QTI_CPU_PATH		:=	plat/qti/cpu
 
 BL31_CPU_SETUP_SRC	:=	$(QTI_CPU_PATH)/ncc/src/bl31_cpu_setup.c
 # NCC PSCI platform hooks (plat_qti_pwr_* back-end for qti_pm.c)
-BL31_SOURCES		+=	$(QTI_CPU_PATH)/ncc/src/qcom_ncc_psci.c
+BL31_SOURCES		+=	$(QTI_CPU_PATH)/ncc/src/qcom_ncc_psci.c	\
+				drivers/qti/rsc/rsc.c			\
+				drivers/qti/rsc/nord/rsc_target.c
 
 #
 # SCMI driver sources: ARM CSS SCMI stack.

@@ -87,6 +87,10 @@
 #define QTI_DEVICE_BASE 0x100000
 #define QTI_DEVICE_SIZE (0x80000000 - QTI_DEVICE_BASE)
 
+/* APSS and AOSS register bases used by the PDC driver. */
+#define QTI_APSS_HM_BASE U(0x17000000)
+#define QTI_AOSS_BASE U(0x0B000000)
+
 /*----------------------------------------------------------------------------*/
 /* Devices for re-mapping as read-only (QTI_DEVICE cover all as RW) */
 /*----------------------------------------------------------------------------*/
@@ -108,6 +112,13 @@
  */
 #define TFA_SHARED_MEMORY_SIZE	0x0
 #define BL31_BASE (TFA_SHARED_MEMORY_BASE + TFA_SHARED_MEMORY_SIZE)
+
+/*
+ * Maximum BL31 size is 0xFF000 (1020 KB)
+ * 
+ * 0xBC3F_F000 - 0xBC40_0000 (4 KB) is reserved for FF-A communication
+ * between secure OS and QTI TEE LSP.
+ */
 #define BL31_SIZE 0x000A6000	/* 664 KB */
 
 #define BL31_LIMIT (BL31_BASE + BL31_SIZE)
